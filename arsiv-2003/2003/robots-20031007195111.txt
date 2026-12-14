@@ -1,0 +1,20 @@
+<html>
+<head>
+<title>[O N L I N E G R O U P] Sayfa Bulunamadý !</title>
+<meta http-equiv="Content-Type" content="text/html; charset=">
+</head>
+
+<body bgcolor="#FFFFFF">
+<br><br><br>
+<h1 align="center"><font face="Arial, Helvetica, sans-serif"><b><font size="+6">404 
+  Dosya Bulunamadi!</font></b></font></h1>
+<p align="center"><font face="Arial, Helvetica, sans-serif" size="2">Ulaþmaya 
+  çalýþdýðýnýz dosya sunucuda bulunamadý. Burda karþýnýza çýkan hata derhal gerekli 
+  kiþilere bildirildi.<br>
+  Eðer bir sorun varsa kýsa süre içerisinde giderilicekdir, özür dileriz. </font></p>
+<p align="center"><font face="Arial, Helvetica, sans-serif"><b><font size="4" color="#990000"><a
+href="http://www.onlinegroup.net">O 
+  N L I N E G R O U P</a></font></b></font></p>
+<p align="center"></p>
+</body>
+

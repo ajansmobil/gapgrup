@@ -1,0 +1,45 @@
+orijinal_url	durum	wayback_ts	cdx_status	bayt	yerel_dosya	not
+http://www.gapgrup.com:80/	ok	20030406083713	200	2333	arsiv-2003/2003/ana-sayfa-20030406083713.html	cdx 200, HTTP 200
+http://www.gapgrup.com:80/	ok	20030619170638	200	2333	arsiv-2003/2003/ana-sayfa-20030619170638.html	cdx 200, HTTP 200
+http://www.gapgrup.com:80/	ok	20031007195112	200	2333	arsiv-2003/2003/ana-sayfa-20031007195112.html	cdx 200, HTTP 200
+http://www.gapgrup.com:80/	ok	20040126210938	200	2333	arsiv-2003/2004/ana-sayfa-20040126210938.html	cdx 200, HTTP 200
+http://gapgrup.com:80/	ok	20040401165133	200	2453	arsiv-2003/2004/ana-sayfa-20040401165133.html	cdx 200, HTTP 200
+http://www.gapgrup.com:80/	ok	20040419125939	200	2333	arsiv-2003/2004/ana-sayfa-20040419125939.html	cdx 200, HTTP 200
+http://www.gapgrup.com:80/	ok	20040525165801	200	2333	arsiv-2003/2004/ana-sayfa-20040525165801.html	cdx 200, HTTP 200
+http://gapgrup.com:80/	ok	20040606041453	200	2453	arsiv-2003/2004/ana-sayfa-20040606041453.html	cdx 200, HTTP 200
+http://www.gapgrup.com:80/	ok	20040729133606	200	2333	arsiv-2003/2004/ana-sayfa-20040729133606.html	cdx 200, HTTP 200
+http://gapgrup.com:80/	ok	20040730114558	200	2453	arsiv-2003/2004/ana-sayfa-20040730114558.html	cdx 200, HTTP 200
+http://gapgrup.com:80/	ok	20040920152500	200	734	arsiv-2003/2004/ana-sayfa-20040920152500.html	cdx 200, HTTP 200
+http://www.gapgrup.com:80/	ok	20040926044826	200	734	arsiv-2003/2004/ana-sayfa-20040926044826.html	cdx 200, HTTP 200
+http://www.gapgrup.com:80/cj.html	ok	20041013121943	200	13052	arsiv-2003/2004/cj-20041013121943.html	cdx 200, HTTP 200
+http://www.gapgrup.com:80/empty.html	ok	20041013121805	200	3299	arsiv-2003/2004/empty-20041013121805.html	cdx 200, HTTP 200
+http://www.gapgrup.com:80/index.swf	ok	20040203115315	200	26774	arsiv-2003/2004/index-20040203115315.swf	cdx 200, HTTP 200
+http://www.gapgrup.com:80/index.swf	ok	20040618205511	200	26774	arsiv-2003/2004/index-20040618205511.swf	cdx 200, HTTP 200
+http://www.gapgrup.com:80/inv.html	ok	20041013122402	200	669	arsiv-2003/2004/inv-20041013122402.html	cdx 200, HTTP 200
+http://www.gapgrup.com:80/pz_chromeless_2.1.js	ok	20030406105118	302	801	arsiv-2003/2003/pz_chromeless_2.1.js-20030406105118	cdx 302 → takip edildi, HTTP 200
+http://www.gapgrup.com:80/pz_chromeless_2.1.js	ok	20030714073457	302	801	arsiv-2003/2003/pz_chromeless_2.1.js-20030714073457	cdx 302 → takip edildi, HTTP 200
+http://www.gapgrup.com:80/pz_chromeless_2.1.js	hata	20040213110337	404	0	-	cekim basarisiz (HTTP 404)
+http://www.gapgrup.com:80/pz_chromeless_2.1.js	hata	20040606121844	404	0	-	cekim basarisiz (HTTP 404)
+http://www.gapgrup.com:80/robots.txt	ok	20030406083711	302	801	arsiv-2003/2003/robots-20030406083711.txt	cdx 302 → takip edildi, HTTP 200
+http://www.gapgrup.com:80/robots.txt	ok	20030406105117	302	801	arsiv-2003/2003/robots-20030406105117.txt	cdx 302 → takip edildi, HTTP 200
+http://www.gapgrup.com:80/robots.txt	ok	20030619170634	302	801	arsiv-2003/2003/robots-20030619170634.txt	cdx 302 → takip edildi, HTTP 200
+http://www.gapgrup.com:80/robots.txt	ok	20030714073456	302	801	arsiv-2003/2003/robots-20030714073456.txt	cdx 302 → takip edildi, HTTP 200
+http://www.gapgrup.com:80/robots.txt	ok	20031007195111	302	801	arsiv-2003/2003/robots-20031007195111.txt	cdx 302 → takip edildi, HTTP 200
+http://www.gapgrup.com:80/robots.txt	ok	20040126210937	302	801	arsiv-2003/2004/robots-20040126210937.txt	cdx 302 → takip edildi, HTTP 200
+http://www.gapgrup.com:80/robots.txt	ok	20040203115251	302	801	arsiv-2003/2004/robots-20040203115251.txt	cdx 302 → takip edildi, HTTP 200
+http://www.gapgrup.com:80/robots.txt	hata	20040213110335	404	0	-	cekim basarisiz (HTTP 404)
+http://gapgrup.com:80/robots.txt	hata	20040401165133	404	0	-	cekim basarisiz (HTTP 404)
+http://www.gapgrup.com:80/robots.txt	hata	20040419125938	404	0	-	cekim basarisiz (HTTP 404)
+http://www.gapgrup.com:80/robots.txt	hata	20040525165801	404	0	-	cekim basarisiz (HTTP 404)
+http://gapgrup.com:80/robots.txt	hata	20040606041453	404	0	-	cekim basarisiz (HTTP 404)
+http://www.gapgrup.com:80/robots.txt	hata	20040606121843	404	0	-	cekim basarisiz (HTTP 404)
+http://www.gapgrup.com:80/robots.txt	hata	20040618205510	404	0	-	cekim basarisiz (HTTP 404)
+http://www.gapgrup.com:80/robots.txt	hata	20040729133606	404	0	-	cekim basarisiz (HTTP 404)
+http://gapgrup.com:80/robots.txt	hata	20040730114556	404	0	-	cekim basarisiz (HTTP 404)
+http://gapgrup.com:80/robots.txt	ok	20040920152500	200	37	arsiv-2003/2004/robots-20040920152500.txt	cdx 200, HTTP 200
+http://www.gapgrup.com:80/robots.txt	ok	20040926044825	200	37	arsiv-2003/2004/robots-20040926044825.txt	cdx 200, HTTP 200
+http://www.gapgrup.com:80/robots.txt	ok	20041013121805	200	37	arsiv-2003/2004/robots-20041013121805.txt	cdx 200, HTTP 200
+http://gapgrup.com/robots.txt	ok	20041017134242	200	37	arsiv-2003/2004/robots-20041017134242.txt	cdx 200, HTTP 200
+http://gapgrup.com/robots.txt	ok	20050201121605	200	37	arsiv-2003/2005/robots-20050201121605.txt	cdx 200, HTTP 200
+http://gapgrup.com/robots.txt	ok	20050528182843	200	37	arsiv-2003/2005/robots-20050528182843.txt	cdx 200, HTTP 200
+http://gapgrup.com/robots.txt	ok	20050710113743	200	37	arsiv-2003/2005/robots-20050710113743.txt	cdx 200, HTTP 200
