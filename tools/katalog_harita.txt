@@ -1,0 +1,50 @@
+gapgrup-eski — KATALOG HARİTASI (katalog 404 kapatma görevi, alt ajan 4-0)
+Tarih: 16 Ara 2026 ~17:45 TRT · Kum: mcp/arda/durum/kum/g-20261216-2194/4-0
+Kaynaklar: canlı gapgrup.com HTTP durum kodları (curl), Wayback CDX (web.archive.org/cdx/search/cdx), depo dosya sistemi (projeler/ajansmobil/gapgrup-eski).
+
+== 1. BU GÖREVDE ÜRETİLEN DOSYALAR (kum'da; Arda doğrulayıp hedefe uygulayacak) ==
+gapgrup-eski/404.html ............................. GitHub Pages özel 404 sayfası; tüm bilinmeyen yollarda service edilir.
+gapgrup-eski/katalog/index.html .................... /katalog/ dizin kapağı (canlıda 404 idi).
+gapgrup-eski/katalog/elektirk-panolari/index.html .. /katalog/elektirk-panolari/ yönlendirme sayfası (canlıda 404; Wayback'te kayıt yok).
+gapgrup-eski/tools/katalog_harita.txt .............. bu dosya.
+
+== 2. CANLI DURUM (16 Ara 2026, deploy ÖNCESİ ölçüldü) ==
+/katalog/                        404 -> deploy sonrası 200 (katalog/index.html)
+/katalog/gap-grup/               200 (değişmedi)
+/katalog/gap-enerji/             200 (değişmedi)
+/katalog/gap-solar/              200 (değişmedi)
+/katalog/gap-grup/cataloq.pdf    200
+/katalog/gap-enerji/cataloq.pdf  200
+/katalog/gap-solar/cataloq.pdf   200
+/katalog/elektirk-panolari/      404 -> deploy sonrası yönlendirme sayfası (gerçek içerik: /pano.html)
+/referanslar.html                200 (değişmedi)
+/pano.html                       200 (değişmedi; "GAP PANO / Gap Elektrik Panoları" gerçek içerik sayfası)
+/style.css                       200
+/resimler/favicon.png, /resimler/logo.png  200
+
+== 3. WAYBACK CDX KAYITLARI (katalog alanı — tüm geçmiş envanter) ==
+gapgrup.com/katalog* sorgusu (collapse=urlkey) yalnızca 3 dizin döndürdü:
+  20220926083312  https://www.gapgrup.com/katalog/gap-grup/    200 text/html
+  20220926084210  https://www.gapgrup.com/katalog/gap-enerji/  200 text/html
+  20220926102217  https://www.gapgrup.com/katalog/gap-solar/    200 text/html
+/katalog/ kök dizini ve /katalog/elektirk-panolari/ CDX'te KAYIT YOK.
+elektirk domain-filtreli sorgular 16 Ara 17:45'te IA "Temporarily Offline"/504 döndürdü (geçici); daha önce koşturulan
+elektirk*/elektrik*/panolari* sorguları da kayıt göstermemişti.
+Eski php sitesi: /pano.php -> 20220926100125, 20230327173225, 20231204133044 (200). Günümüz karşılığı: /pano.html.
+
+== 4. ELEKTİRİK PANOLARI NEDEN YENİDEN KURULMADI, YÖNLENDİRİLDİ ==
+Orijinal /katalog/elektirk-panolari/ içeriği hiçbir arşivde yok (CDX kaydı yukarıda). SAHTE GEÇİŞ YASAK kuralı gereği
+içerik uydurulmadı; gerçek içerik /pano.html sayfasında yaşıyor (h1: GAP PANO, h2: Gap Elektrik Panoları; canlı 200).
+Yönlendirme sayfası: 5 saniyelik meta refresh -> /pano.html + görünür bağlantılar (pano, katalog, markalarimiz, iletisim).
+
+== 5. DEPO İÇİ KATALOG BAĞLANTILARI (mevcut durum; değiştirilmedi) ==
+Root-relative (/katalog/gap-*): ana-sayfa.html, gap-galvaniz-celik.html, hakkimizda.html, index.html, kurumsal.html
+Relative (katalog/gap-grup/): gap-galvaniz-celik.html:256
+/katalog/ köküne veya elektirk-panolari'na depodaki hiçbir sayfadan BAĞLANTI YOK — bu iki 404 dışarıdan (aramotor/eski
+bağlantı) gelir; bu görevdeki kapak/yönlendirme sayfaları deploy sonrası onları 200'e çevirir.
+
+== 6. BİLİNEN EKSİK (bu görev kapsamı DIŞI) ==
+Flipbook katalog dizinlerinin index.html dosyaları zemin.jpg arka planını referans eder; tools/eksikler.txt'de "BULUNAMADI".
+Görsel türetme görevinin (6-5) konusu; bu görevde dokunulmadı.
+
+DOĞRULAMA (Arda): cd gapgrup-eski && test -s 404.html && test -s katalog/index.html && test -s katalog/elektirk-panolari/index.html && test -s tools/katalog_harita.txt

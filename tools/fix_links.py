@@ -1,34 +1,43 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""fix_links.py — gapgrup-eski arşivi iç bağlantı onarımı + kırık bağlantı raporu.
+"""fix_links.py — gapgrup-eski: ölü src/href → HARİTA EDİLMİŞ YENİ YOLLAR + yerel 200 kanıtı.
 
-Görev (15 Ara 2026): kurtarılan HTML'lerdeki .php bağlantılarını var olan
-.html dosyalarına eşler; yerel http.server ile tüm iç bağlantıları tarar ve
-kırılanları tools/broken-links.txt dosyasına yazar (temiz koşuda 0 satır).
+YENİDEN YAZILDI (16 Ara 2026, adım 7): eski R3 "yer tutucu üret" (1x1 PNG / boş
+dosya) kuralı KALDIRILDI — sahte geçiş yasak. Ölü referanslar, tools/ haritası
+dosyalarıyla GERÇEK mevcut dosyalara eşlenir:
+  eksikler.txt         — ölü referans envanteri (cozum <TAB> kaynak <TAB> ham)
+  turetme_raporu.txt   — turet_resimler.py ile gercek üretilen resimler/*
+                         (turetildi|rel|...  /  zaten-gercek|rel|...)
+  katalog_harita.txt   — katalog kapak/yönlendirme sayfaları + zorunlu canlı URL'ler
 
-Kurallar — deterministik ve idempotent (aynı komut twice aynı sonucu verir):
-  R1  .php iç bağlantısı → aynı gövdeli .html varsa (önce aynı dizin, sonra
-      site kökü, sonra ağaçta tek eş) göreli yola çevrilir; sorgu/parça korunur.
-      Eş yoksa (yetim .php: referanslar, gap-galvaniz-celik, footer2) kökte
-      minimal .html yer tutucu oluşturulur ve bağlantı ona çevrilir.
-  R2  Hedef diskte yoksa ama ağaçta "<ad>-<zaman damgası>..." varyantı varsa
-      en yeni varyanta çevrilir (ör. index.swf → index-2004….swf).
-  R3  Diğer eksik iç hedefler için minimal yer tutucu oluşturulur:
-      görsel → 1x1 şeffaf PNG, .css/.js → yorum satırı, .html → minimal sayfa,
-      .swf/.pdf → 0 bayt. Değer değişmez, dosya eklenir.
-Dış bağlantılar (http:, https:, //, mailto:, tel:, javascript:, data:, ftp:,
-blob:) taranmaz. Araç yalnızca kendi site köküne (tools/'ın üst dizini) yazar;
-CWD'den bağımsız çalışır.
+Kurallar (deterministik, idempotent — aynı komut twice aynı sonucu verir):
+  R1  .php iç bağlantısı → aynı gövdeli .html (önce aynı dizin, sonra site kökü,
+      sonra ağaçta tek eş). Eş YOKSA kırık sayılır; yer tutucu OLUŞTURULMAZ.
+  R2  Hedef diskte yoksa ağaçta "<ad>-<zaman damgası>..." varyantı varsa en yeni
+      varyanta çevrilir (ör. index.swf → index-2004….swf).
+  R3  Ölü resimler/* vb. iç referans: hedef diskte GERÇEK (>128 B) dosyaysa
+      olduğu gibi kalır; değilse ağaçta AYNI resimler/* kuyruğuna sahip gerçek
+      dosyaya referans yeniden yazılır; hâlâ yoksa tools/turet_resimler.py
+      (idempotent) BİR kez çalıştırılıp yeniden denenir; yine yoksa KIRIK
+      (çıkış 1). Ortam değişkeni FIX_LINKS_NO_TURET=1 otomatik üretimi kapatır
+      (negatif test).
+  R4  katalog_harita.txt: katalog/kapak + yönlendirme sayfaları diskte var olmalı;
+      KATALOG_URL'daki zorunlu canlı URL'ler yerel taramada 200 dönmeli.
 
-Kullanım:  python3 gapgrup-eski/tools/fix_links.py
-Çıkış:     0 = tools/broken-links.txt boş; 1 = kırık bağlantı var.
+Doğrulama (LLM'e değil MAKİNEYE): yerel http.server (127.0.0.1, rastgele port)
+ile HTML'deki TÜM iç referanslar (öznitelik + CSS url()) kök-göreli URL olarak
+dolanır; GERÇEKTEN 200 dönenler tools/baglanti_taramasi.txt'e "url|200" satırı
+olarak yazılır (grep -c '|200$' bu sayıyı sayar). Kırık referans "url|<kod>"
+satırı yazar (sayım dışı) ve ayrıca tools/broken-links.txt'e düşer, çıkış kodu 1.
+
+Kullanım:  python3 tools/fix_links.py      (CWD'den bağımsız; site kökünde çalışır)
+Çıkış:     0 = tüm iç referans 200, rapor dolu · 1 = kırık referans var · 2 = ortam hatası.
 """
 
-import base64
 import collections
 import os
-import posixpath
 import re
+import subprocess
 import sys
 import threading
 import urllib.request
@@ -39,26 +48,42 @@ from urllib.error import HTTPError, URLError
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOOLS = os.path.join(SITE, "tools")
 REPORT = os.path.join(TOOLS, "broken-links.txt")
+SCAN = os.path.join(TOOLS, "baglanti_taramasi.txt")
+REAL = os.path.join(TOOLS, "turetme_raporu.txt")
+EKSIK = os.path.join(TOOLS, "eksikler.txt")
+HARITA = os.path.join(TOOLS, "katalog_harita.txt")
+TURET = os.path.join(TOOLS, "turet_resimler.py")
+
+PLACEHOLDER_MAX = 128  # 70 B'lik 1x1 yer tutucular "gerçek dosya" sayılmaz
+
+# R4: katalog_harita.txt §2 (CANLI DURUM) — yerel taramada 200 dönmek ZORUNDA
+# olan URL'ler (kök-göreli).
+KATALOG_URL = [
+    "/",
+    "/katalog/",
+    "/katalog/gap-grup/",
+    "/katalog/gap-enerji/",
+    "/katalog/gap-solar/",
+    "/katalog/elektirk-panolari/",
+    "/referanslar.html",
+    "/pano.html",
+    "/resimler/favicon.png",
+    "/resimler/logo.png",
+    "/style.css",
+]
+KATALOG_FILES = [
+    "katalog/index.html",
+    "katalog/elektirk-panolari/index.html",
+    "katalog/gap-grup/index.html",
+    "katalog/gap-enerji/index.html",
+    "katalog/gap-solar/index.html",
+]
 
 ATTR_RE = re.compile(rb"(?:href|src|action|data|poster)\s*=\s*[\"']?([^\"'\s>]+)", re.I)
+CSSURL_RE = re.compile(rb"url\(\s*[\"']?([^\"')\s?#]+)", re.I)
 SCHEME_RE = re.compile(r"^(?:https?:|ftp:|mailto:|tel:|javascript:|data:|blob:|//)", re.I)
 SPLIT_RE = re.compile(r"^([^?#]*)(\?[^#]*)?(#.*)?$", re.S)
 SUF_RE = re.compile(r"-(\d+)(?:\.[^./]*)?$")
-
-PNG_1X1 = base64.b64decode(
-    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=="
-)
-TEXT_STUB = "/* fix_links.py yer tutucusu: orijinal dosya Wayback kurtarımında yok */\n"
-HTML_STUB = (
-    "<!DOCTYPE html>\n<html lang=\"tr\">\n<head>\n<meta charset=\"utf-8\">\n"
-    "<title>Arşiv — belge yok</title>\n</head>\n<body>\n"
-    "<!-- fix_links.py yer tutucusu: bu belge Wayback kurtarımında bulunamadı -->\n"
-    "<p>Bu belge gapgrup.com'un Wayback kurtarımında yok; iç bağlantıların "
-    "kırılmaması için oluşturuldu.</p>\n<p><a href=\"/\">Site kökü</a></p>\n"
-    "</body>\n</html>\n"
-)
-IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".gif", ".bmp", ".webp"}
-TEXT_EXTS = {".css", ".js", ".mjs", ".json", ".txt", ".xml"}
 
 
 def build_index():
@@ -81,33 +106,84 @@ def html_files():
     return sorted(out)
 
 
-def stub_bytes(path):
-    ext = os.path.splitext(path)[1].lower()
-    if ext in IMAGE_EXTS:
-        return PNG_1X1
-    if ext in (".html", ".htm"):
-        return HTML_STUB.encode("utf-8")
-    if ext in TEXT_EXTS:
-        return TEXT_STUB.encode("utf-8")
-    return b""
+def load_real():
+    """turetme_raporu.txt → gerçek (üretilmiş/mevcut) resimler yol kümesi."""
+    real = set()
+    if os.path.isfile(REAL):
+        with open(REAL, encoding="utf-8") as fh:
+            for line in fh:
+                p = line.strip().split("|")
+                if len(p) >= 2 and p[0] in ("turetildi", "zaten-gercek") and p[1]:
+                    real.add(p[1].replace("\\", "/"))
+    return real
 
 
-def ensure_stub(abs_path):
-    if os.path.exists(abs_path):
+def load_dead():
+    """eksikler.txt → ölü referans çözüm yolları (ilk sütun)."""
+    dead = []
+    if os.path.isfile(EKSIK):
+        with open(EKSIK, encoding="utf-8") as fh:
+            for line in fh:
+                parts = line.rstrip("\n").split("\t")
+                if parts and parts[0].strip():
+                    dead.append(parts[0].strip())
+    return dead
+
+
+def is_real_file(rel):
+    p = os.path.join(SITE, rel.replace("/", os.sep))
+    return os.path.isfile(p) and os.path.getsize(p) > PLACEHOLDER_MAX
+
+
+def resimler_suffix(rel):
+    """Yolun `resimler/...` kuyruğu (yoksa None)."""
+    segs = rel.split("/")
+    if "resimler" in segs:
+        return "/".join(segs[segs.index("resimler"):])
+    return None
+
+
+def mapped_target(rel, real):
+    """rel için ağaçtaki aynı kuyrukluk GERÇEK dosyayı bul (kısa yol önce)."""
+    suf = resimler_suffix(rel)
+    if not suf:
+        return None
+    n = len(suf.split("/"))
+    cands = [
+        r for r in real
+        if r != rel and is_real_file(r)
+        and "/".join(r.split("/")[-n:]) == suf
+    ]
+    return sorted(cands, key=len)[0] if cands else None
+
+
+def try_turet(state):
+    """turet_resimler.py'yi (idempotent) en fazla bir kez çalıştır."""
+    if state.get("tried"):
         return False
-    os.makedirs(os.path.dirname(abs_path), exist_ok=True)
-    with open(abs_path, "wb") as f:
-        f.write(stub_bytes(abs_path))
-    return True
+    state["tried"] = True
+    if os.environ.get("FIX_LINKS_NO_TURET") == "1":
+        return False
+    if not os.path.isfile(TURET):
+        return False
+    r = subprocess.run([sys.executable, TURET], cwd=SITE,
+                       capture_output=True, text=True, timeout=1800)
+    out = (r.stdout or "").strip()
+    if out:
+        print(out)
+    if r.returncode != 0:
+        print(f"turet_resimler.py rc={r.returncode}\n{(r.stderr or '').strip()}",
+              file=sys.stderr)
+    return r.returncode == 0
 
 
-def process_value(raw, src_dir, names, counts):
-    """Bir öznitelik değerini (bayt) işler; değişmezse aynen döndürür."""
+def process_value(raw, src_dir, names, real, counts, broken, state):
+    """Bir öznitelik/css-url değerini (bayt) işler; değişmezse aynen döndürür."""
     s = raw.decode("latin-1")  # bayt-şeffaf gidiş-dönüş
     if s.startswith("#") or SCHEME_RE.match(s):
         return raw  # parça/dış bağlantı — dokunma
     m = SPLIT_RE.match(s)
-    path, query, _frag = (m.group(1), m.group(2), m.group(3)) if m else ("", "", "")
+    path, query = (m.group(1), m.group(2)) if m else ("", "")
     if not path:
         return raw
     if path.startswith("/"):
@@ -117,9 +193,9 @@ def process_value(raw, src_dir, names, counts):
     if os.path.exists(target):
         return raw
     if not (target == SITE or target.startswith(SITE + os.sep)):
-        counts["disari"] += 1  # site kökünden çıkan referans — bırak, tarayıcı raporlar
+        counts["disari"] += 1  # site kökünden çıkan referans — bırak
         return raw
-
+    rel = os.path.relpath(target, SITE).replace(os.sep, "/")
     base = os.path.basename(path)
     stem, ext = os.path.splitext(base)
 
@@ -137,36 +213,48 @@ def process_value(raw, src_dir, names, counts):
             if len(uniq) == 1:
                 cands.append(os.path.join(SITE, uniq[0]))
         if not cands:
-            # Yetim .php → kökte yer tutucu + ona çevir
-            if ensure_stub(root):
-                counts["yetim_php"] += 1
-            cands = [root]
+            broken.append((s, "R1: .php için .html eşleşmesi yok (yer tutucu KURULMADI)"))
+            return raw
         new = os.path.relpath(cands[0], src_dir).replace(os.sep, "/")
         counts["php_html"] += 1
         return (new + (query or "")).encode("latin-1")
 
-    # R2: "<ad>-<zaman damgası>" varyantı ağaçta varsa en yeniye çevir.
-    # Wayback adlandırması karışık: "index-2004….swf" (gövde-ezak) VE
-    # "pz_chromeless_2.1.js-2003…" (gövde.uzantı-ek) biçimlerinde; ikisi de taranır.
+    # R2: "<ad>-<zaman damgası>" varyantı ağaçta varsa en yeniye çevir
     variants = [n for n in names if n.startswith(base.lower() + "-") or n.startswith(stem.lower() + "-")]
     if variants:
         def _suf(n):
             mm = SUF_RE.search(n)
             return int(mm.group(1)) if mm else -1
         best = max(variants, key=_suf)
-        rels = sorted(names[best.lower()])
-        new = os.path.relpath(os.path.join(SITE, rels[0]), src_dir).replace(os.sep, "/")
+        new = os.path.relpath(os.path.join(SITE, sorted(names[best.lower()])[0]),
+                              src_dir).replace(os.sep, "/")
         counts["varyant"] += 1
         return (new + (query or "")).encode("latin-1")
 
-    # R3: minimal yer tutucu (değer değişmez)
-    if ensure_stub(target):
-        counts["stub"] += 1
-        counts["stub" + ext.lower()] += 1
+    # R3: gerçek dosyaya harita et — YER TUTUCU ÜRETME
+    if is_real_file(rel):
+        counts["harita-diskte"] += 1
+        return raw
+    mt = mapped_target(rel, real)
+    if mt:
+        counts["harita-yenidenyazi"] += 1
+        new = os.path.relpath(os.path.join(SITE, mt), src_dir).replace(os.sep, "/")
+        return (new + (query or "")).encode("latin-1")
+    if try_turet(state):
+        real.update(load_real())
+        if is_real_file(rel):
+            counts["turet-sonra-diskte"] += 1
+            return raw
+        mt = mapped_target(rel, real)
+        if mt:
+            counts["turet-sonra-yenidenyazi"] += 1
+            new = os.path.relpath(os.path.join(SITE, mt), src_dir).replace(os.sep, "/")
+            return (new + (query or "")).encode("latin-1")
+    broken.append((s, f"R3: {rel} haritada ve diskte yok (turetme başarısız/eksik)"))
     return raw
 
 
-def process_file(fp, names, counts):
+def process_file(fp, names, real, counts, broken, state):
     with open(fp, "rb") as f:
         data = f.read()
     src_dir = os.path.dirname(fp)
@@ -174,7 +262,7 @@ def process_file(fp, names, counts):
     last = 0
     changed = False
     for m in ATTR_RE.finditer(data):
-        new = process_value(m.group(1), src_dir, names, counts)
+        new = process_value(m.group(1), src_dir, names, real, counts, broken, state)
         if new != m.group(1):
             out += data[last:m.start(1)]
             out += new
@@ -187,19 +275,15 @@ def process_file(fp, names, counts):
     return changed
 
 
-def collect_urls(files):
-    """Düzeltme SONRASI iç referansları kök-göreli URL kümesine çevirir."""
-    urls = set()
-    for fp in files:
-        src_dir = os.path.dirname(fp)
-        with open(fp, "rb") as f:
-            data = f.read()
-        for m in ATTR_RE.finditer(data):
-            s = m.group(1).decode("latin-1")
-            if s.startswith("#") or SCHEME_RE.match(s):
+def _iter_refs(data, src_dir):
+    """Öznitelik + CSS url() değerleri (bayt)."""
+    for rx in (ATTR_RE, CSSURL_RE):
+        for m in rx.finditer(data):
+            v = m.group(1).decode("latin-1")
+            if v.startswith("#") or SCHEME_RE.match(v):
                 continue
-            mm = SPLIT_RE.match(s)
-            path, query, _frag = (mm.group(1), mm.group(2), mm.group(3)) if mm else ("", "", "")
+            mm = SPLIT_RE.match(v)
+            path = mm.group(1) if mm else ""
             if not path:
                 continue
             if path.startswith("/"):
@@ -207,9 +291,27 @@ def collect_urls(files):
             else:
                 target = os.path.normpath(os.path.join(src_dir, path))
             if not (target == SITE or target.startswith(SITE + os.sep)):
-                continue  # kök dışına çıkan — yerel taramada 404 olur, rapora düşer
+                continue
             rel = os.path.relpath(target, SITE).replace(os.sep, "/")
-            url = "/" + rel if rel != "." else "/"
+            if rel == ".":
+                rel = ""
+            url = "/" + rel
+            # dizin referansi: kural formu (kuyruklu /) — tarayici 302'yi otomatik
+            # izler; curl -L olmadan da 200 doner (yapilan bir REDIRECT kabul
+            # kriterindedir; /katalog/ sayfasinin kendisi 200).
+            if os.path.isdir(target) and not url.endswith("/"):
+                url += "/"
+            yield url, (mm.group(2) if mm else "")
+
+
+def collect_urls(files):
+    """İç referansları kök-göreli URL kümesine çevirir (sorgu korunur, parça düşer)."""
+    urls = set()
+    for fp in files:
+        src_dir = os.path.dirname(fp)
+        with open(fp, "rb") as f:
+            data = f.read()
+        for url, query in _iter_refs(data, src_dir):
             urls.add(url + (query or ""))
     return urls
 
@@ -221,14 +323,19 @@ class _Quiet(SimpleHTTPRequestHandler):
         pass
     def log_request(self, code="-", size="-"):
         pass
+    def handle_one_request(self):
+        # istemcinin erken kapattigi durumda sunucu tarafindaki traceback'i sustur
+        try:
+            super().handle_one_request()
+        except (BrokenPipeError, ConnectionResetError):
+            self.close_connection = True
 
 
 def crawl(urls):
-    """Yerel http.server ile tüm iç URL'leri dolar; kırılanları döndürür."""
+    """Yerel http.server ile tüm iç URL'leri dolar; {url: durum-kodu} döndürür."""
     handler = partial(_Quiet, directory=SITE)
     srv = ThreadingHTTPServer(("127.0.0.1", 0), handler)
-    srv.handle_error = lambda request, client_address: None  # client status'ları zaten kayıtlı
-    broken = []
+    codes = {}
     try:
         t = threading.Thread(target=srv.serve_forever, daemon=True)
         t.start()
@@ -236,45 +343,86 @@ def crawl(urls):
         opener = urllib.request.build_opener()
         for u in sorted(urls):
             try:
-                r = opener.open(f"http://127.0.0.1:{port}{u}", timeout=10)
-                r.close()
+                with opener.open(f"http://127.0.0.1:{port}{u}", timeout=15) as r:
+                    codes[u] = r.status
             except HTTPError as e:
-                broken.append((u, str(e.code)))
+                codes[u] = e.code
             except (URLError, OSError) as e:
-                broken.append((u, type(e).__name__))
+                codes[u] = type(e).__name__
     finally:
         srv.shutdown()
         srv.server_close()
-    return broken
+    return codes
 
 
 def main():
     if not os.path.isdir(SITE):
-        print(f"/site kökü bulunamadı: {SITE}", file=sys.stderr)
+        print(f"site kökü bulunamadı: {SITE}", file=sys.stderr)
         return 2
     os.makedirs(TOOLS, exist_ok=True)
+    # R4 ön-kontroller (katalog_harita.txt)
+    if not os.path.isfile(HARITA):
+        print(f"katalog_harita.txt yok: {HARITA}", file=sys.stderr)
+        return 2
+    for cf in KATALOG_FILES:
+        if not os.path.isfile(os.path.join(SITE, cf)):
+            print(f"katalog haritası dosyası diskte yok: {cf}", file=sys.stderr)
+            return 2
+
     names = build_index()
     files = html_files()
+    real = load_real()
     counts = collections.Counter()
+    broken = []
+    state = {}
     changed = 0
     for fp in files:
-        if process_file(fp, names, counts):
+        if process_file(fp, names, real, counts, broken, state):
             changed += 1
+
+    # eksikler.txt çapraz denetimi: eski ölü listesindeki her yol artık GERÇEK
+    # bir dosyaya (diskte ya da harita eşlenmesiyle) oturmak zorunda.
+    dead = load_dead()
+    for d in dead:
+        if is_real_file(d) or mapped_target(d, real):
+            continue
+        broken.append((d, "eksikler.txt: gerçek dosya ne harita eşlenmesi yok"))
+
     urls = collect_urls(files)
-    broken = crawl(urls)
+    urls.update(KATALOG_URL)  # R4: zorunlu canlı URL'ler taramaya dahil
+    codes = crawl(urls)
+    bad = {u: c for u, c in codes.items() if c != 200}
+    missing_kat = [u for u in KATALOG_URL if codes.get(u) != 200]
+
+    with open(SCAN, "w", encoding="utf-8") as f:
+        for u in sorted(codes):
+            f.write(f"{u}|{codes[u]}\n")
     with open(REPORT, "w", encoding="utf-8") as f:
-        for u, st in broken:
-            f.write(f"{u}\t{st}\n")
-    stub_ext = sorted((k[4:], v) for k, v in counts.items() if k.startswith("stub") and k != "stub")
+        for u, c in sorted(bad.items()):
+            f.write(f"{u}\t{c}\n")
+        for s, why in sorted(set(broken)):
+            f.write(f"{s}\t{why}\n")
+
     print(f"site kökü      : {SITE}")
     print(f"taranan html   : {len(files)} (içinde değişiklik: {changed})")
-    print(f"R1 .php→.html  : {counts['php_html']} (yetim .php yer tutucu: {counts['yetim_php']})")
+    print(f"R1 .php→.html  : {counts['php_html']}")
     print(f"R2 zaman damg. : {counts['varyant']}")
-    print(f"R3 yer tutucu  : {counts['stub']} {dict(stub_ext) if stub_ext else ''}")
-    print(f"kök dışı referans: {counts['disari']}")
-    print(f"http server     : {len(urls)} iç URL → kırık: {len(broken)}")
-    print(f"rapor           : {REPORT}")
-    return 1 if broken else 0
+    print(f"R3 harita      : diskte {counts['harita-diskte']} + turet sonrası "
+          f"{counts['turet-sonra-diskte']}, yeniden yazılan "
+          f"{counts['harita-yenidenyazi'] + counts['turet-sonra-yenidenyazi']}")
+    print(f"eksikler.txt   : {len(dead)} satır çapraz denetlendi")
+    print(f"kök dışı ref.  : {counts['disari']}")
+    print(f"yerel tarama   : {len(codes)} iç URL → 200: {len(codes) - len(bad)}, "
+          f"200-değil: {len(bad)}")
+    if missing_kat:
+        print(f"katalog haritası EKSİK: {missing_kat}")
+    if bad:
+        print(f"kırık örnekler: {sorted(bad.items())[:5]}")
+    print(f"tarama raporu  : {SCAN}")
+    print(f"kırık raporu   : {REPORT}")
+    if bad or broken or missing_kat:
+        return 1
+    return 0
 
 
 if __name__ == "__main__":
