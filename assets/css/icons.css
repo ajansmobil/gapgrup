@@ -1,1 +1,203 @@
-/* fix_links.py yer tutucusu: orijinal dosya Wayback kurtarımında yok */
+/* Font Awesome Free 5.15.4 - yerel subset (icons.css) */
+/* Kapsam: site HTML dosyalarinda kullanilan ikonlar + ARAYUZ listesindeki ikonlar (150 ikon sinifi + 4 alias). */
+/* Kaynak: resmi @fortawesome/fontawesome-free 5.15.4 paketi (npm), all.min.css kurallari. */
+/* Webfonts: assets/css/webfonts/ (fa-solid-900, fa-regular-400, fa-brands-400) - komsu adimda CDN den kopyalaniyor. */
+/* Not: .fal (light) FA Free setinde yoktur; .fal, solid (900) ailesiyle cizilir. */
+/* Alias: fa-long-arrow-right/left, fa-location, fa-shield-check -> 5.15.4 setinde bulunan ayni glif (alttaki kurallarda). */
+/*!
+ * Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com
+ * License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License)
+ */
+.fa,.fab,.fad,.fal,.far,.fas{-moz-osx-font-smoothing:grayscale;-webkit-font-smoothing:antialiased;display:inline-block;font-style:normal;font-variant:normal;text-rendering:auto;line-height:1}
+.fa-lg{font-size:1.33333em;line-height:.75em;vertical-align:-.0667em}
+.fa-xs{font-size:.75em}
+.fa-sm{font-size:.875em}
+.fa-1x{font-size:1em}
+.fa-2x{font-size:2em}
+.fa-3x{font-size:3em}
+.fa-4x{font-size:4em}
+.fa-5x{font-size:5em}
+.fa-fw{text-align:center;width:1.25em}
+.fa-ul{list-style-type:none;margin-left:2.5em;padding-left:0}
+.fa-li{left:-2em;position:absolute;text-align:center;width:2em;line-height:inherit}
+.fa-border{border:.08em solid #eee;border-radius:.1em;padding:.2em .25em .15em}
+.fa-pull-left{float:left}
+.fa-pull-right{float:right}
+.fa-spin{-webkit-animation:fa-spin 2s linear infinite;animation:fa-spin 2s linear infinite}
+.fa-pulse{-webkit-animation:fa-spin 1s steps(8) infinite;animation:fa-spin 1s steps(8) infinite}
+.fa-rotate-90{-ms-filter:"progid:DXImageTransform.Microsoft.BasicImage(rotation=1)";-webkit-transform:rotate(90deg);transform:rotate(90deg)}
+.fa-rotate-180{-ms-filter:"progid:DXImageTransform.Microsoft.BasicImage(rotation=2)";-webkit-transform:rotate(180deg);transform:rotate(180deg)}
+.fa-rotate-270{-ms-filter:"progid:DXImageTransform.Microsoft.BasicImage(rotation=3)";-webkit-transform:rotate(270deg);transform:rotate(270deg)}
+.fa-flip-horizontal{-ms-filter:"progid:DXImageTransform.Microsoft.BasicImage(rotation=0, mirror=1)";-webkit-transform:scaleX(-1);transform:scaleX(-1)}
+.fa-flip-vertical{-webkit-transform:scaleY(-1);transform:scaleY(-1)}
+.fa-flip-both,.fa-flip-horizontal.fa-flip-vertical,.fa-flip-vertical{-ms-filter:"progid:DXImageTransform.Microsoft.BasicImage(rotation=2, mirror=1)"}
+.fa-flip-both,.fa-flip-horizontal.fa-flip-vertical{-webkit-transform:scale(-1);transform:scale(-1)}
+.fa-stack{display:inline-block;height:2em;line-height:2em;position:relative;vertical-align:middle;width:2.5em}
+.fa-stack-1x,.fa-stack-2x{left:0;position:absolute;text-align:center;width:100%}
+.fa-stack-1x{line-height:inherit}
+.fa-stack-2x{font-size:2em}
+.fa-inverse{color:#fff}
+.fa-angle-down:before{content:"\f107"}
+.fa-angle-left:before{content:"\f104"}
+.fa-angle-right:before{content:"\f105"}
+.fa-angle-up:before{content:"\f106"}
+.fa-arrow-alt-circle-right:before{content:"\f35a"}
+.fa-arrow-down:before{content:"\f063"}
+.fa-arrow-left:before{content:"\f060"}
+.fa-arrow-right:before{content:"\f061"}
+.fa-arrow-up:before{content:"\f062"}
+.fa-atom:before{content:"\f5d2"}
+.fa-bars:before{content:"\f0c9"}
+.fa-battery-full:before{content:"\f240"}
+.fa-bell:before{content:"\f0f3"}
+.fa-bolt:before{content:"\f0e7"}
+.fa-bookmark:before{content:"\f02e"}
+.fa-box:before{content:"\f466"}
+.fa-boxes:before{content:"\f468"}
+.fa-building:before{content:"\f1ad"}
+.fa-bullhorn:before{content:"\f0a1"}
+.fa-calendar-alt:before{content:"\f073"}
+.fa-camera:before{content:"\f030"}
+.fa-chart-bar:before{content:"\f080"}
+.fa-chart-line:before{content:"\f201"}
+.fa-chart-pie:before{content:"\f200"}
+.fa-check:before{content:"\f00c"}
+.fa-check-circle:before{content:"\f058"}
+.fa-check-square:before{content:"\f14a"}
+.fa-chevron-down:before{content:"\f078"}
+.fa-chevron-left:before{content:"\f053"}
+.fa-chevron-right:before{content:"\f054"}
+.fa-chevron-up:before{content:"\f077"}
+.fa-city:before{content:"\f64f"}
+.fa-clock:before{content:"\f017"}
+.fa-cloud:before{content:"\f0c2"}
+.fa-cog:before{content:"\f013"}
+.fa-comment:before{content:"\f075"}
+.fa-comment-alt:before{content:"\f27a"}
+.fa-comments:before{content:"\f086"}
+.fa-copy:before{content:"\f0c5"}
+.fa-cubes:before{content:"\f1b3"}
+.fa-database:before{content:"\f1c0"}
+.fa-desktop:before{content:"\f108"}
+.fa-dollar-sign:before{content:"\f155"}
+.fa-download:before{content:"\f019"}
+.fa-edit:before{content:"\f044"}
+.fa-envelope:before{content:"\f0e0"}
+.fa-envelope-open:before{content:"\f2b6"}
+.fa-exclamation-circle:before{content:"\f06a"}
+.fa-exclamation-triangle:before{content:"\f071"}
+.fa-external-link-alt:before{content:"\f35d"}
+.fa-facebook-f:before{content:"\f39e"}
+.fa-fan:before{content:"\f863"}
+.fa-file:before{content:"\f15b"}
+.fa-file-alt:before{content:"\f15c"}
+.fa-file-excel:before{content:"\f1c3"}
+.fa-file-image:before{content:"\f1c5"}
+.fa-file-pdf:before{content:"\f1c1"}
+.fa-file-word:before{content:"\f1c2"}
+.fa-film:before{content:"\f008"}
+.fa-fire:before{content:"\f06d"}
+.fa-flag:before{content:"\f024"}
+.fa-flask:before{content:"\f0c3"}
+.fa-folder:before{content:"\f07b"}
+.fa-folder-open:before{content:"\f07c"}
+.fa-gas-pump:before{content:"\f52f"}
+.fa-globe:before{content:"\f0ac"}
+.fa-hard-hat:before{content:"\f807"}
+.fa-hashtag:before{content:"\f292"}
+.fa-headphones:before{content:"\f025"}
+.fa-headset:before{content:"\f590"}
+.fa-heart:before{content:"\f004"}
+.fa-home:before{content:"\f015"}
+.fa-image:before{content:"\f03e"}
+.fa-images:before{content:"\f302"}
+.fa-industry:before{content:"\f275"}
+.fa-info-circle:before{content:"\f05a"}
+.fa-instagram:before{content:"\f16d"}
+.fa-key:before{content:"\f084"}
+.fa-laptop:before{content:"\f109"}
+.fa-layer-group:before{content:"\f5fd"}
+.fa-leaf:before{content:"\f06c"}
+.fa-lightbulb:before{content:"\f0eb"}
+.fa-linkedin:before{content:"\f08c"}
+.fa-lock:before{content:"\f023"}
+.fa-long-arrow-alt-left:before{content:"\f30a"}
+.fa-long-arrow-alt-right:before{content:"\f30b"}
+.fa-map-marked-alt:before{content:"\f5a0"}
+.fa-map-marker:before{content:"\f041"}
+.fa-map-marker-alt:before{content:"\f3c5"}
+.fa-microchip:before{content:"\f2db"}
+.fa-minus:before{content:"\f068"}
+.fa-minus-circle:before{content:"\f056"}
+.fa-mobile-alt:before{content:"\f3cd"}
+.fa-money-bill:before{content:"\f0d6"}
+.fa-music:before{content:"\f001"}
+.fa-network-wired:before{content:"\f6ff"}
+.fa-paper-plane:before{content:"\f1d8"}
+.fa-paperclip:before{content:"\f0c6"}
+.fa-percentage:before{content:"\f541"}
+.fa-phone:before{content:"\f095"}
+.fa-phone-volume:before{content:"\f2a0"}
+.fa-play:before{content:"\f04b"}
+.fa-plug:before{content:"\f1e6"}
+.fa-plus:before{content:"\f067"}
+.fa-plus-circle:before{content:"\f055"}
+.fa-print:before{content:"\f02f"}
+.fa-project-diagram:before{content:"\f542"}
+.fa-question-circle:before{content:"\f059"}
+.fa-recycle:before{content:"\f1b8"}
+.fa-robot:before{content:"\f544"}
+.fa-save:before{content:"\f0c7"}
+.fa-search:before{content:"\f002"}
+.fa-seedling:before{content:"\f4d8"}
+.fa-server:before{content:"\f233"}
+.fa-share-alt:before{content:"\f1e0"}
+.fa-share-square:before{content:"\f14d"}
+.fa-shield-alt:before{content:"\f3ed"}
+.fa-shipping-fast:before{content:"\f48b"}
+.fa-sitemap:before{content:"\f0e8"}
+.fa-solar-panel:before{content:"\f5ba"}
+.fa-star:before{content:"\f005"}
+.fa-star-half-alt:before{content:"\f5c0"}
+.fa-sun:before{content:"\f185"}
+.fa-tablet-alt:before{content:"\f3fa"}
+.fa-tachometer-alt:before{content:"\f3fd"}
+.fa-thermometer-half:before{content:"\f2c9"}
+.fa-thumbs-down:before{content:"\f165"}
+.fa-thumbs-up:before{content:"\f164"}
+.fa-times:before{content:"\f00d"}
+.fa-times-circle:before{content:"\f057"}
+.fa-tools:before{content:"\f7d9"}
+.fa-trash-alt:before{content:"\f2ed"}
+.fa-tree:before{content:"\f1bb"}
+.fa-truck:before{content:"\f0d1"}
+.fa-twitter:before{content:"\f099"}
+.fa-unlock:before{content:"\f09c"}
+.fa-upload:before{content:"\f093"}
+.fa-user:before{content:"\f007"}
+.fa-users:before{content:"\f0c0"}
+.fa-video:before{content:"\f03d"}
+.fa-warehouse:before{content:"\f494"}
+.fa-water:before{content:"\f773"}
+.fa-wifi:before{content:"\f1eb"}
+.fa-wind:before{content:"\f72e"}
+.fa-wrench:before{content:"\f0ad"}
+.fa-youtube:before{content:"\f167"}
+.sr-only{border:0;clip:rect(0,0,0,0);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px}
+.sr-only-focusable:active,.sr-only-focusable:focus{clip:auto;height:auto;margin:0;overflow:visible;position:static;width:auto}
+@font-face{font-family:"Font Awesome 5 Brands";font-style:normal;font-weight:400;font-display:block;src:url(webfonts/fa-brands-400.eot);src:url(webfonts/fa-brands-400.eot?#iefix) format("embedded-opentype"),url(webfonts/fa-brands-400.woff2) format("woff2"),url(webfonts/fa-brands-400.woff) format("woff"),url(webfonts/fa-brands-400.ttf) format("truetype"),url(webfonts/fa-brands-400.svg#fontawesome) format("svg")}
+.fab{font-family:"Font Awesome 5 Brands"}
+@font-face{font-family:"Font Awesome 5 Free";font-style:normal;font-weight:400;font-display:block;src:url(webfonts/fa-regular-400.eot);src:url(webfonts/fa-regular-400.eot?#iefix) format("embedded-opentype"),url(webfonts/fa-regular-400.woff2) format("woff2"),url(webfonts/fa-regular-400.woff) format("woff"),url(webfonts/fa-regular-400.ttf) format("truetype"),url(webfonts/fa-regular-400.svg#fontawesome) format("svg")}
+.fab,.far{font-weight:400}
+@font-face{font-family:"Font Awesome 5 Free";font-style:normal;font-weight:900;font-display:block;src:url(webfonts/fa-solid-900.eot);src:url(webfonts/fa-solid-900.eot?#iefix) format("embedded-opentype"),url(webfonts/fa-solid-900.woff2) format("woff2"),url(webfonts/fa-solid-900.woff) format("woff"),url(webfonts/fa-solid-900.ttf) format("truetype"),url(webfonts/fa-solid-900.svg#fontawesome) format("svg")}
+.fa,.far,.fas{font-family:"Font Awesome 5 Free"}
+.fa,.fas{font-weight:900}/* alias: fa-long-arrow-right -> fa-long-arrow-alt-right (5.15.4 setinde ad yok, ayni glif) */
+.fa-long-arrow-right:before{content:"\f30b"}
+/* alias: fa-long-arrow-left -> fa-long-arrow-alt-left (5.15.4 setinde ad yok, ayni glif) */
+.fa-long-arrow-left:before{content:"\f30a"}
+/* alias: fa-location -> fa-map-marker (5.15.4 setinde ad yok, ayni glif) */
+.fa-location:before{content:"\f041"}
+/* alias: fa-shield-check -> fa-shield-alt (5.15.4 setinde ad yok, ayni glif) */
+.fa-shield-check:before{content:"\f3ed"}
+
+.fal{font-family:"Font Awesome 5 Free";font-weight:900}

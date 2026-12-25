@@ -1,1 +1,128 @@
-/* fix_links.py yer tutucusu: orijinal dosya Wayback kurtarımında yok */
+/*
+Theme Name: Transland
+Author: Modina Theme
+Author URI: https://themeforest.net/user/modinatheme/
+Description: Transport & Logistics HTML  Template
+Version: 1.0.0
+*/
+
+/*
+=================================
+|***    Table of contents:   ***|
+=================================
+
+Main Style file-> assets/css/style.css 
+
+All the SCSS File in SCSS Folder of Assets Folder. You can read the doc file also for better understand.
+
+// BASIC
+@import '/web/20250708060453cs_/https://www.gapgrup.com/basic';
+
+// MIXIN
+@import '/web/20250708060453cs_/https://www.gapgrup.com/variables';
+
+// TYPOGRAPHY
+@import '/web/20250708060453cs_/https://www.gapgrup.com/typography';
+
+// MIX
+@import '/web/20250708060453cs_/https://www.gapgrup.com/mix';
+
+// HELPER
+@import '/web/20250708060453cs_/https://www.gapgrup.com/helper';
+
+// ICON FONTS
+@import '/web/20250708060453cs_/https://www.gapgrup.com/icon';
+
+// ANIMATION
+@import '/web/20250708060453cs_/https://www.gapgrup.com/animation';
+
+// Button 
+@import '/web/20250708060453cs_/https://www.gapgrup.com/btn';
+
+// Colors 
+@import '/web/20250708060453cs_/https://www.gapgrup.com/colors';
+
+// Preloader 
+@import '/web/20250708060453cs_/https://www.gapgrup.com/preloader';
+
+/* ----------------------------------
+    Template Section Styles
+ ------------------------------------*/
+
+ /* // Menu - Header Section 
+ @import '/web/20250708060453cs_/https://www.gapgrup.com/header';
+ 
+ // Hero Slide - Section 
+ @import '/web/20250708060453cs_/https://www.gapgrup.com/hero';
+ 
+ // Section Title - Heading 
+ @import '/web/20250708060453cs_/https://www.gapgrup.com/section';
+ 
+ // About - Section 
+ @import '/web/20250708060453cs_/https://www.gapgrup.com/about';
+ 
+ // Features - Section 
+ @import '/web/20250708060453cs_/https://www.gapgrup.com/features';
+ 
+ // services - Section 
+ @import '/web/20250708060453cs_/https://www.gapgrup.com/services';
+ 
+ // testimonial - Section 
+ @import '/web/20250708060453cs_/https://www.gapgrup.com/testimonial';
+ 
+ // Portfolio - Cases - Section 
+ @import '/web/20250708060453cs_/https://www.gapgrup.com/project';
+ 
+ // Price Table - Section 
+ @import '/web/20250708060453cs_/https://www.gapgrup.com/price';
+ 
+ // Call To Action - Section 
+ @import '/web/20250708060453cs_/https://www.gapgrup.com/cta';
+ 
+ // Content Block - Section 
+ @import '/web/20250708060453cs_/https://www.gapgrup.com/contentblock';
+ 
+ // team - Section 
+ @import '/web/20250708060453cs_/https://www.gapgrup.com/team';
+ 
+ // funfact - Section 
+ @import '/web/20250708060453cs_/https://www.gapgrup.com/funfact';
+ 
+ // Download - Section 
+ @import '/web/20250708060453cs_/https://www.gapgrup.com/carousel';
+ 
+ // FAQ - Section 
+ @import '/web/20250708060453cs_/https://www.gapgrup.com/faq';
+ 
+ // Blog - Section 
+ @import '/web/20250708060453cs_/https://www.gapgrup.com/blog';
+ 
+ // Contact Us - Section 
+ @import '/web/20250708060453cs_/https://www.gapgrup.com/contact';
+ 
+ // footer - Section 
+ @import '/web/20250708060453cs_/https://www.gapgrup.com/footer';n facts */
+
+
+
+
+/*
+     FILE ARCHIVED ON 06:04:53 Jul 08, 2025 AND RETRIEVED FROM THE
+     INTERNET ARCHIVE ON 14:21:07 Dec 25, 2026.
+     JAVASCRIPT APPENDED BY WAYBACK MACHINE, COPYRIGHT INTERNET ARCHIVE.
+
+     ALL OTHER CONTENT MAY ALSO BE PROTECTED BY COPYRIGHT (17 U.S.C.
+     SECTION 108(a)(3)).
+*/
+/*
+playback timings (ms):
+  captures_list: 0.72
+  exclusion.robots: 0.065
+  exclusion.robots.policy: 0.047
+  esindex: 0.011
+  cdx.remote: 19.647
+  LoadShardBlock: 213.68 (3)
+  PetaboxLoader3.datanode: 418.284 (4)
+  Locations.resolve: 191.593 (2)
+  load_resource: 603.709
+*/
